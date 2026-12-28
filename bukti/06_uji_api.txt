@@ -1,0 +1,35 @@
+[LULUS] login admin 
+[LULUS] login kasir 
+[LULUS] login manajer 
+[LULUS] login sandi salah ditolak 
+[LULUS] login username tidak ada ditolak 
+[LULUS] tanpa token ditolak 
+[LULUS] token diubah ditolak 
+[LULUS] transaksi terbaru, 20 baris per halaman 
+[LULUS] halaman 2 berbeda 
+[LULUS] filter gabungan benar 
+[LULUS] cari nama + rentang tanggal 
+[LULUS] status tidak dikenal ditolak 
+[LULUS] kasir tidak boleh lihat laporan 
+[LULUS] laporan bulanan cocok dengan database 
+[LULUS] 10 menu terlaris 
+[LULUS] tambah menu 
+[LULUS] nama menu kembar ditolak 
+[LULUS] harga negatif ditolak 
+[LULUS] kasir tidak boleh tambah menu 
+[LULUS] ubah menu 
+[LULUS] 30 checkout serentak, stok 10 berhasil 10, ditolak 20
+[LULUS] stok akhir 0, tidak negatif 
+[LULUS] satu item habis: seluruh pesanan ROLLBACK 
+[LULUS] pelanggan tidak ada ditolak 
+[LULUS] menu terpakai tidak bisa dihapus 
+[LULUS] hapus menu 
+[LULUS] tambah pelanggan 
+[LULUS] no HP tersimpan terenkripsi gAAAAABrMlRj02PgA9zTzIRq...
+[LULUS] admin melihat no HP asli 
+[LULUS] kasir melihat no HP tersamar 
+[LULUS] ubah pelanggan 
+[LULUS] hapus pelanggan 
+[LULUS] audit mencatat pengguna dan akun DB 
+
+SEMUA LULUS

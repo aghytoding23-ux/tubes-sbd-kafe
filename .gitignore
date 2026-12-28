@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+database/generator/csv/
+jmeter/hasil/*.jtl
+jmeter/hasil/*_html/
+jmeter/data/users_*.csv
+*.dump

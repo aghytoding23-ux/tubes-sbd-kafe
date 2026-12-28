@@ -1,0 +1,9 @@
+CSV master selesai            :   24.1 detik
+CSV transaksi + detail selesai:    2.7 detik
+LOAD DATA pelanggan        :     5,000 baris,    0.1 detik, peringatan 0
+LOAD DATA menu             :     3,200 baris,    0.1 detik, peringatan 0
+LOAD DATA pengguna         :     3,000 baris,    0.1 detik, peringatan 0
+LOAD DATA transaksi        : 1,000,000 baris,   14.4 detik, peringatan 0
+LOAD DATA detail_transaksi : 1,664,210 baris,   11.1 detik, peringatan 0
+Total                         :   52.7 detik
+Selesai 2026-12-28 18:04:31

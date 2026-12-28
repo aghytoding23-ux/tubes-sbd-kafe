@@ -1,0 +1,842 @@
+{
+ "pengguna": 200,
+ "baca": 140,
+ "laporan": 40,
+ "tulis": 20,
+ "durasi": 140,
+ "TOTAL": {
+  "sampel": 2512,
+  "rata": 8797.3,
+  "median": 10316,
+  "p95": 13029,
+  "p99": 14493,
+  "maks": 17929,
+  "throughput": 16.6,
+  "error": 0.0
+ },
+ "transaksi": {
+  "Login": {
+   "sampel": 200,
+   "rata": 1598.9,
+   "median": 942,
+   "p95": 4780,
+   "p99": 5792,
+   "maks": 7692,
+   "throughput": 7.79,
+   "error": 0.0
+  },
+  "POST /api/login": {
+   "sampel": 200,
+   "rata": 1598.9,
+   "median": 942,
+   "p95": 4780,
+   "p99": 5792,
+   "maks": 7692,
+   "throughput": 7.4,
+   "error": 0.0
+  },
+  "Cari per Pelanggan": {
+   "sampel": 862,
+   "rata": 8813.6,
+   "median": 10211,
+   "p95": 12489,
+   "p99": 13340,
+   "maks": 15497,
+   "throughput": 5.78,
+   "error": 0.0
+  },
+  "GET /api/transaksi?q": {
+   "sampel": 862,
+   "rata": 8693.6,
+   "median": 10200,
+   "p95": 11720,
+   "p99": 12774,
+   "maks": 15497,
+   "throughput": 5.83,
+   "error": 0.0
+  },
+  "Laporan Bulanan": {
+   "sampel": 421,
+   "rata": 10717.0,
+   "median": 11682,
+   "p95": 14228,
+   "p99": 15314,
+   "maks": 17929,
+   "throughput": 2.81,
+   "error": 0.0
+  },
+  "GET /api/laporan/bulanan": {
+   "sampel": 421,
+   "rata": 10558.0,
+   "median": 11596,
+   "p95": 13503,
+   "p99": 14657,
+   "maks": 16962,
+   "throughput": 2.84,
+   "error": 0.0
+  },
+  "Checkout": {
+   "sampel": 233,
+   "rata": 9221.7,
+   "median": 10450,
+   "p95": 12978,
+   "p99": 13970,
+   "maks": 17728,
+   "throughput": 1.58,
+   "error": 0.0
+  },
+  "POST /api/checkout": {
+   "sampel": 233,
+   "rata": 9051.5,
+   "median": 10398,
+   "p95": 12046,
+   "p99": 13255,
+   "maks": 17728,
+   "throughput": 1.61,
+   "error": 0.0
+  },
+  "Filter Transaksi": {
+   "sampel": 796,
+   "rata": 9448.8,
+   "median": 10385,
+   "p95": 12705,
+   "p99": 14493,
+   "maks": 16278,
+   "throughput": 5.41,
+   "error": 0.0
+  },
+  "GET /api/transaksi?filter": {
+   "sampel": 796,
+   "rata": 9300.1,
+   "median": 10355,
+   "p95": 11984,
+   "p99": 14080,
+   "maks": 16217,
+   "throughput": 5.52,
+   "error": 0.0
+  }
+ },
+ "mysql": {
+  "terhubung_awal": 6,
+  "terhubung_puncak": 6,
+  "berjalan_puncak": 7,
+  "max_used": 6,
+  "lock_waits": 0,
+  "slow": 342,
+  "cpu_rata": 190.6,
+  "cpu_puncak": 200.7,
+  "ram_puncak": 349,
+  "cpu_backend_rata": 4.9,
+  "ram_backend": 93
+ },
+ "konsistensi": {
+  "checkout_sukses": 233,
+  "transaksi_baru": 233,
+  "total_transaksi": 21031500,
+  "total_detail": 21031500,
+  "item_terjual": 699,
+  "stok_berkurang": 699,
+  "stok_negatif": 0
+ },
+ "cuplikan": [
+  {
+   "detik": 2.0,
+   "cpu_mysql": 0.0,
+   "cpu_backend": 0.0,
+   "ram_mysql": 217,
+   "ram_backend": 64,
+   "terhubung": 6,
+   "berjalan": 2
+  },
+  {
+   "detik": 4.0,
+   "cpu_mysql": 1.6,
+   "cpu_backend": 23.3,
+   "ram_mysql": 217,
+   "ram_backend": 64,
+   "terhubung": 6,
+   "berjalan": 2
+  },
+  {
+   "detik": 6.0,
+   "cpu_mysql": 65.3,
+   "cpu_backend": 49.0,
+   "ram_mysql": 217,
+   "ram_backend": 65,
+   "terhubung": 6,
+   "berjalan": 2
+  },
+  {
+   "detik": 8.0,
+   "cpu_mysql": 71.0,
+   "cpu_backend": 50.0,
+   "ram_mysql": 257,
+   "ram_backend": 66,
+   "terhubung": 6,
+   "berjalan": 4
+  },
+  {
+   "detik": 10.0,
+   "cpu_mysql": 169.3,
+   "cpu_backend": 38.2,
+   "ram_mysql": 297,
+   "ram_backend": 65,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 12.0,
+   "cpu_mysql": 194.1,
+   "cpu_backend": 73.8,
+   "ram_mysql": 276,
+   "ram_backend": 63,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 14.1,
+   "cpu_mysql": 191.4,
+   "cpu_backend": 55.2,
+   "ram_mysql": 242,
+   "ram_backend": 70,
+   "terhubung": 6,
+   "berjalan": 6
+  },
+  {
+   "detik": 16.1,
+   "cpu_mysql": 199.8,
+   "cpu_backend": 24.9,
+   "ram_mysql": 315,
+   "ram_backend": 71,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 18.1,
+   "cpu_mysql": 199.3,
+   "cpu_backend": 74.4,
+   "ram_mysql": 288,
+   "ram_backend": 72,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 20.1,
+   "cpu_mysql": 197.7,
+   "cpu_backend": 20.9,
+   "ram_mysql": 278,
+   "ram_backend": 73,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 22.1,
+   "cpu_mysql": 191.2,
+   "cpu_backend": 77.7,
+   "ram_mysql": 311,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 24.1,
+   "cpu_mysql": 195.2,
+   "cpu_backend": 26.4,
+   "ram_mysql": 305,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 26.1,
+   "cpu_mysql": 194.4,
+   "cpu_backend": 80.1,
+   "ram_mysql": 246,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 28.1,
+   "cpu_mysql": 193.6,
+   "cpu_backend": 21.0,
+   "ram_mysql": 258,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 30.1,
+   "cpu_mysql": 181.1,
+   "cpu_backend": 4.7,
+   "ram_mysql": 291,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 32.1,
+   "cpu_mysql": 200.7,
+   "cpu_backend": 3.9,
+   "ram_mysql": 304,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 34.1,
+   "cpu_mysql": 189.0,
+   "cpu_backend": 1.6,
+   "ram_mysql": 272,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 36.2,
+   "cpu_mysql": 172.4,
+   "cpu_backend": 2.3,
+   "ram_mysql": 237,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 38.2,
+   "cpu_mysql": 183.9,
+   "cpu_backend": 3.1,
+   "ram_mysql": 295,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 40.2,
+   "cpu_mysql": 194.3,
+   "cpu_backend": 3.1,
+   "ram_mysql": 243,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 42.2,
+   "cpu_mysql": 192.3,
+   "cpu_backend": 0.8,
+   "ram_mysql": 261,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 44.2,
+   "cpu_mysql": 195.6,
+   "cpu_backend": 3.9,
+   "ram_mysql": 305,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 46.2,
+   "cpu_mysql": 198.1,
+   "cpu_backend": 5.4,
+   "ram_mysql": 318,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 48.2,
+   "cpu_mysql": 197.6,
+   "cpu_backend": 3.1,
+   "ram_mysql": 311,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 50.2,
+   "cpu_mysql": 182.4,
+   "cpu_backend": 4.7,
+   "ram_mysql": 306,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 52.2,
+   "cpu_mysql": 195.3,
+   "cpu_backend": 2.3,
+   "ram_mysql": 302,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 54.2,
+   "cpu_mysql": 196.0,
+   "cpu_backend": 0.8,
+   "ram_mysql": 305,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 56.2,
+   "cpu_mysql": 190.3,
+   "cpu_backend": 4.7,
+   "ram_mysql": 248,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 58.3,
+   "cpu_mysql": 196.5,
+   "cpu_backend": 2.3,
+   "ram_mysql": 287,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 60.3,
+   "cpu_mysql": 200.3,
+   "cpu_backend": 0.0,
+   "ram_mysql": 305,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 62.3,
+   "cpu_mysql": 188.2,
+   "cpu_backend": 2.3,
+   "ram_mysql": 284,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 64.3,
+   "cpu_mysql": 192.7,
+   "cpu_backend": 6.2,
+   "ram_mysql": 293,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 66.3,
+   "cpu_mysql": 194.0,
+   "cpu_backend": 3.9,
+   "ram_mysql": 283,
+   "ram_backend": 75,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 68.3,
+   "cpu_mysql": 186.0,
+   "cpu_backend": 8.6,
+   "ram_mysql": 273,
+   "ram_backend": 76,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 70.3,
+   "cpu_mysql": 191.3,
+   "cpu_backend": 3.9,
+   "ram_mysql": 297,
+   "ram_backend": 77,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 72.3,
+   "cpu_mysql": 187.8,
+   "cpu_backend": 3.9,
+   "ram_mysql": 260,
+   "ram_backend": 77,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 74.3,
+   "cpu_mysql": 176.3,
+   "cpu_backend": 1.6,
+   "ram_mysql": 218,
+   "ram_backend": 78,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 76.3,
+   "cpu_mysql": 198.8,
+   "cpu_backend": 3.9,
+   "ram_mysql": 333,
+   "ram_backend": 79,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 78.4,
+   "cpu_mysql": 178.5,
+   "cpu_backend": 3.1,
+   "ram_mysql": 315,
+   "ram_backend": 80,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 80.4,
+   "cpu_mysql": 183.8,
+   "cpu_backend": 6.2,
+   "ram_mysql": 349,
+   "ram_backend": 82,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 82.4,
+   "cpu_mysql": 185.2,
+   "cpu_backend": 1.6,
+   "ram_mysql": 299,
+   "ram_backend": 84,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 84.4,
+   "cpu_mysql": 197.0,
+   "cpu_backend": 2.3,
+   "ram_mysql": 278,
+   "ram_backend": 85,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 86.4,
+   "cpu_mysql": 196.9,
+   "cpu_backend": 2.3,
+   "ram_mysql": 308,
+   "ram_backend": 87,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 88.4,
+   "cpu_mysql": 195.1,
+   "cpu_backend": 4.7,
+   "ram_mysql": 314,
+   "ram_backend": 87,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 90.4,
+   "cpu_mysql": 195.5,
+   "cpu_backend": 8.5,
+   "ram_mysql": 264,
+   "ram_backend": 88,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 92.4,
+   "cpu_mysql": 193.5,
+   "cpu_backend": 5.5,
+   "ram_mysql": 263,
+   "ram_backend": 88,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 94.4,
+   "cpu_mysql": 193.6,
+   "cpu_backend": 1.6,
+   "ram_mysql": 236,
+   "ram_backend": 88,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 96.4,
+   "cpu_mysql": 190.3,
+   "cpu_backend": 2.3,
+   "ram_mysql": 281,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 98.4,
+   "cpu_mysql": 178.5,
+   "cpu_backend": 2.3,
+   "ram_mysql": 279,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 100.4,
+   "cpu_mysql": 192.7,
+   "cpu_backend": 2.3,
+   "ram_mysql": 349,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 102.5,
+   "cpu_mysql": 193.5,
+   "cpu_backend": 1.6,
+   "ram_mysql": 300,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 104.5,
+   "cpu_mysql": 190.1,
+   "cpu_backend": 2.3,
+   "ram_mysql": 284,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 106.5,
+   "cpu_mysql": 194.8,
+   "cpu_backend": 3.9,
+   "ram_mysql": 288,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 108.5,
+   "cpu_mysql": 162.0,
+   "cpu_backend": 3.1,
+   "ram_mysql": 251,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 110.5,
+   "cpu_mysql": 185.7,
+   "cpu_backend": 3.1,
+   "ram_mysql": 251,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 112.5,
+   "cpu_mysql": 193.2,
+   "cpu_backend": 0.8,
+   "ram_mysql": 297,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 114.5,
+   "cpu_mysql": 188.0,
+   "cpu_backend": 3.1,
+   "ram_mysql": 308,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 116.5,
+   "cpu_mysql": 163.2,
+   "cpu_backend": 2.3,
+   "ram_mysql": 271,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 118.5,
+   "cpu_mysql": 197.2,
+   "cpu_backend": 4.7,
+   "ram_mysql": 276,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 120.5,
+   "cpu_mysql": 192.0,
+   "cpu_backend": 3.9,
+   "ram_mysql": 291,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 122.5,
+   "cpu_mysql": 193.5,
+   "cpu_backend": 2.3,
+   "ram_mysql": 310,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 124.5,
+   "cpu_mysql": 196.2,
+   "cpu_backend": 2.3,
+   "ram_mysql": 274,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 126.5,
+   "cpu_mysql": 199.6,
+   "cpu_backend": 0.0,
+   "ram_mysql": 301,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 128.6,
+   "cpu_mysql": 197.5,
+   "cpu_backend": 2.3,
+   "ram_mysql": 290,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 130.6,
+   "cpu_mysql": 188.9,
+   "cpu_backend": 4.7,
+   "ram_mysql": 253,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 132.6,
+   "cpu_mysql": 194.9,
+   "cpu_backend": 5.4,
+   "ram_mysql": 254,
+   "ram_backend": 89,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 134.6,
+   "cpu_mysql": 194.5,
+   "cpu_backend": 4.6,
+   "ram_mysql": 315,
+   "ram_backend": 90,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 136.6,
+   "cpu_mysql": 196.9,
+   "cpu_backend": 4.7,
+   "ram_mysql": 270,
+   "ram_backend": 91,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 138.6,
+   "cpu_mysql": 195.4,
+   "cpu_backend": 1.6,
+   "ram_mysql": 300,
+   "ram_backend": 92,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 140.6,
+   "cpu_mysql": 191.0,
+   "cpu_backend": 1.6,
+   "ram_mysql": 265,
+   "ram_backend": 92,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 142.6,
+   "cpu_mysql": 196.0,
+   "cpu_backend": 2.3,
+   "ram_mysql": 263,
+   "ram_backend": 93,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 144.6,
+   "cpu_mysql": 196.4,
+   "cpu_backend": 1.6,
+   "ram_mysql": 248,
+   "ram_backend": 93,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 146.6,
+   "cpu_mysql": 193.6,
+   "cpu_backend": 1.6,
+   "ram_mysql": 300,
+   "ram_backend": 93,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 148.6,
+   "cpu_mysql": 193.2,
+   "cpu_backend": 3.9,
+   "ram_mysql": 316,
+   "ram_backend": 93,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 150.6,
+   "cpu_mysql": 192.2,
+   "cpu_backend": 0.8,
+   "ram_mysql": 314,
+   "ram_backend": 93,
+   "terhubung": 6,
+   "berjalan": 7
+  },
+  {
+   "detik": 152.6,
+   "cpu_mysql": 186.6,
+   "cpu_backend": 2.3,
+   "ram_mysql": 211,
+   "ram_backend": 93,
+   "terhubung": 6,
+   "berjalan": 2
+  },
+  {
+   "detik": 154.7,
+   "cpu_mysql": 0.0,
+   "cpu_backend": 0.0,
+   "ram_mysql": 211,
+   "ram_backend": 93,
+   "terhubung": 6,
+   "berjalan": 2
+  }
+ ],
+ "gangguan": {
+  "core_mysql_terpakai": 193.1,
+  "oleh_program_lain": 2.5,
+  "kecepatan_cpu_rata": 150,
+  "kecepatan_cpu_min": 138
+ }
+}

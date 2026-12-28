@@ -1,0 +1,28 @@
+PENCABUTAN HAK (REVOKE)  2026-12-28 18:09
+
+sinta> SELECT * FROM v_laporan_bulanan ORDER BY bulan LIMIT 1
++---------+------------------+------------+
+| bulan   | jumlah_transaksi | omzet      |
++---------+------------------+------------+
+| 2025-01 |            26314 | 2148329000 |
++---------+------------------+------------+
+1 row in set
+
+root> REVOKE SELECT ON cafe_app.v_laporan_bulanan FROM sinta@localhost
+Query OK, 0 rows affected
+
+sinta> SELECT * FROM v_laporan_bulanan ORDER BY bulan LIMIT 1
+ERROR 1142 (42000) at line 1: SELECT command denied to user 'sinta'@'localhost' for table 'v_laporan_bulanan'
+
+sinta> UPDATE menu SET stok = stok + 1 WHERE id_menu = 3
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+
+root> REVOKE UPDATE (stok) ON cafe_app.menu FROM r_kasir
+Query OK, 0 rows affected
+
+sinta> UPDATE menu SET stok = stok + 1 WHERE id_menu = 3
+ERROR 1142 (42000) at line 1: UPDATE command denied to user 'sinta'@'localhost' for table 'menu'
+
+root> GRANT UPDATE (stok) ON cafe_app.menu TO r_kasir
+Query OK, 0 rows affected

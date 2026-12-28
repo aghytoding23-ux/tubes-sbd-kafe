@@ -1,0 +1,37 @@
+SEBELUM
+-> Sort: bulan  (actual time=965..965 rows=12 loops=1)
+    -> Table scan on <temporary>  (actual time=965..965 rows=12 loops=1)
+        -> Aggregate using temporary table  (actual time=965..965 rows=12 loops=1)
+            -> Index lookup on transaksi using idx_transaksi_status_tipe_tgl (status='Selesai'), with index condition: ((transaksi.tanggal >= TIMESTAMP'2026-01-01 00:00:00') and (transaksi.tanggal < TIMESTAMP'2027-01-01 00:00:00'))  (cost=28794 rows=498490) (actual time=12.2..796 rows=477677 loops=1)
+
+--------------
+-- Hasil analisis stress test: laporan bulanan dijawab dari indeks saja (covering index)
+--------------
+
+Query OK, 0 rows affected
+
+--------------
+CREATE INDEX idx_transaksi_status_tgl_total ON transaksi (status, tanggal, total_harga)
+--------------
+
+Query OK, 0 rows affected
+Records: 0  Duplicates: 0  Warnings: 0
+
+--------------
+ANALYZE TABLE transaksi
+--------------
+
++--------------------+---------+----------+----------+
+| Table              | Op      | Msg_type | Msg_text |
++--------------------+---------+----------+----------+
+| cafe_app.transaksi | analyze | status   | OK       |
++--------------------+---------+----------+----------+
+1 row in set
+
+Bye
+SESUDAH
+-> Sort: bulan  (actual time=985..985 rows=12 loops=1)
+    -> Table scan on <temporary>  (actual time=985..985 rows=12 loops=1)
+        -> Aggregate using temporary table  (actual time=985..985 rows=12 loops=1)
+            -> Index lookup on transaksi using idx_transaksi_status_tipe_tgl (status='Selesai'), with index condition: ((transaksi.tanggal >= TIMESTAMP'2026-01-01 00:00:00') and (transaksi.tanggal < TIMESTAMP'2027-01-01 00:00:00'))  (cost=33001 rows=498518) (actual time=12.2..815 rows=477677 loops=1)
+

@@ -1,0 +1,17 @@
+SQL INJECTION  2026-12-28 18:09  (server lokal 127.0.0.1)
+
+POST /api/demo/login-rentan
+isi: {"username":"admin0001' -- ","sandi":"apa saja"}
+jawaban: {"pesan":"LOGIN BERHASIL","sebagai":{"id_pengguna":1,"username":"admin0001","role":"admin"},"sql_yang_dijalankan":"SELECT id_pengguna, username, role FROM pengguna WHERE username = 'admin0001' -- ' AND password_hash = 'apa saja'"}  [HTTP 200]
+
+POST /api/login
+isi: {"username":"admin0001' -- ","sandi":"apa saja"}
+jawaban: {"detail":"Username atau sandi salah"}  [HTTP 401]
+
+POST /api/demo/login-rentan
+isi: {"username":"' OR '1'='1' -- ","sandi":"apa saja"}
+jawaban: {"pesan":"LOGIN BERHASIL","sebagai":{"id_pengguna":1,"username":"admin0001","role":"admin"},"sql_yang_dijalankan":"SELECT id_pengguna, username, role FROM pengguna WHERE username = '' OR '1'='1' -- ' AND password_hash = 'apa saja'"}  [HTTP 200]
+
+POST /api/login
+isi: {"username":"' OR '1'='1' -- ","sandi":"apa saja"}
+jawaban: {"detail":"Username atau sandi salah"}  [HTTP 401]

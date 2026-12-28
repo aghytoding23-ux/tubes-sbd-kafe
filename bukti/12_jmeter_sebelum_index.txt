@@ -1,0 +1,152 @@
+
+### load 10 pengguna: baca 7, laporan 2, tulis 1, 300 detik  [18:42:43]
+summary =    176 in 00:00:45 =    3,9/s Avg:   156 Min:     3 Max:  1771 Err:     0 (0,00%)
+summary =    310 in 00:01:15 =    4,1/s Avg:   159 Min:     3 Max:  1777 Err:     0 (0,00%)
+summary =    447 in 00:01:45 =    4,2/s Avg:   171 Min:     3 Max:  1804 Err:     0 (0,00%)
+summary =    586 in 00:02:15 =    4,3/s Avg:   172 Min:     3 Max:  1804 Err:     0 (0,00%)
+summary =    727 in 00:02:46 =    4,4/s Avg:   172 Min:     2 Max:  1804 Err:     0 (0,00%)
+summary =    862 in 00:03:15 =    4,4/s Avg:   172 Min:     2 Max:  1948 Err:     0 (0,00%)
+summary =    998 in 00:03:45 =    4,4/s Avg:   171 Min:     2 Max:  1948 Err:     0 (0,00%)
+summary =   1131 in 00:04:16 =    4,4/s Avg:   172 Min:     2 Max:  1948 Err:     0 (0,00%)
+summary =   1267 in 00:04:45 =    4,4/s Avg:   175 Min:     2 Max:  1948 Err:     0 (0,00%)
+summary =   1348 in 00:05:00 =    4,5/s Avg:   172 Min:     0 Max:  1948 Err:     0 (0,00%)
+  TOTAL              n=1338   median=11     p95=1375   p99=1738   tps=4.49    error=0.0%
+  Cari per Pelanggan n=502    median=8      p95=22     p99=37     tps=1.7     error=0.0%
+  Checkout           n=146    median=15     p95=77     p99=161    tps=0.49    error=0.0%
+  Filter Transaksi   n=497    median=8      p95=18     p99=26     tps=1.69    error=0.0%
+  GET /api/laporan/bulanan n=183    median=1158   p95=1760   p99=1930   tps=0.62    error=0.0%
+  GET /api/transaksi?filter n=497    median=8      p95=18     p99=26     tps=1.68    error=0.0%
+  GET /api/transaksi?q n=502    median=8      p95=22     p99=37     tps=1.7     error=0.0%
+  Laporan Bulanan    n=183    median=1158   p95=1760   p99=1930   tps=0.62    error=0.0%
+  Login              n=10     median=53     p95=69     p99=69     tps=0.58    error=0.0%
+  POST /api/checkout n=146    median=15     p95=77     p99=161    tps=0.5     error=0.0%
+  POST /api/login    n=10     median=53     p95=69     p99=69     tps=0.57    error=0.0%
+  mysql {'terhubung_awal': 6, 'terhubung_puncak': 6, 'berjalan_puncak': 5, 'max_used': 6, 'lock_waits': 0, 'slow': 101, 'cpu_rata': 67.1, 'cpu_puncak': 151.8, 'ram_puncak': 269, 'cpu_backend_rata': 1.1, 'ram_backend': 68}
+  gangguan {'core_mysql_terpakai': 70.6, 'oleh_program_lain': 3.5, 'kecepatan_cpu_rata': 161, 'kecepatan_cpu_min': 139}
+  konsistensi {'checkout_sukses': 146, 'transaksi_baru': 146, 'total_transaksi': 13239500, 'total_detail': 13239500, 'item_terjual': 438, 'stok_berkurang': 438, 'stok_negatif': 0}
+
+### stress 10 pengguna: baca 7, laporan 2, tulis 1, 140 detik  [18:48:02]
+summary =     87 in 00:00:27 =    3,2/s Avg:   157 Min:     3 Max:  1467 Err:     0 (0,00%)
+summary =    229 in 00:00:57 =    4,0/s Avg:   169 Min:     3 Max:  1621 Err:     0 (0,00%)
+summary =    369 in 00:01:27 =    4,2/s Avg:   155 Min:     3 Max:  1621 Err:     0 (0,00%)
+summary =    510 in 00:01:57 =    4,4/s Avg:   158 Min:     3 Max:  1763 Err:     0 (0,00%)
+summary =    631 in 00:02:20 =    4,5/s Avg:   158 Min:     0 Max:  1763 Err:     0 (0,00%)
+  TOTAL              n=621    median=11     p95=1117   p99=1534   tps=4.47    error=0.0%
+  Cari per Pelanggan n=231    median=8      p95=23     p99=32     tps=1.7     error=0.0%
+  Checkout           n=64     median=15     p95=31     p99=122    tps=0.47    error=0.0%
+  Filter Transaksi   n=228    median=8      p95=17     p99=19     tps=1.7     error=0.0%
+  GET /api/laporan/bulanan n=88     median=974    p95=1573   p99=1763   tps=0.65    error=0.0%
+  GET /api/transaksi?filter n=228    median=8      p95=17     p99=19     tps=1.71    error=0.0%
+  GET /api/transaksi?q n=231    median=8      p95=23     p99=32     tps=1.69    error=0.0%
+  Laporan Bulanan    n=88     median=974    p95=1573   p99=1763   tps=0.65    error=0.0%
+  Login              n=10     median=55     p95=72     p99=72     tps=0.58    error=0.0%
+  POST /api/checkout n=64     median=15     p95=31     p99=122    tps=0.47    error=0.0%
+  POST /api/login    n=10     median=55     p95=72     p99=72     tps=0.58    error=0.0%
+  mysql {'terhubung_awal': 6, 'terhubung_puncak': 6, 'berjalan_puncak': 4, 'max_used': 6, 'lock_waits': 0, 'slow': 38, 'cpu_rata': 64.0, 'cpu_puncak': 144.9, 'ram_puncak': 260, 'cpu_backend_rata': 1.2, 'ram_backend': 69}
+  gangguan {'core_mysql_terpakai': 67.9, 'oleh_program_lain': 3.9, 'kecepatan_cpu_rata': 163, 'kecepatan_cpu_min': 127}
+  konsistensi {'checkout_sukses': 64, 'transaksi_baru': 64, 'total_transaksi': 5642000, 'total_detail': 5642000, 'item_terjual': 192, 'stok_berkurang': 192, 'stok_negatif': 0}
+
+### stress 20 pengguna: baca 14, laporan 4, tulis 2, 140 detik  [18:50:40]
+summary =    348 in 00:00:48 =    7,2/s Avg:   230 Min:     3 Max:  3759 Err:     0 (0,00%)
+summary =    611 in 00:01:19 =    7,8/s Avg:   231 Min:     2 Max:  3759 Err:     0 (0,00%)
+summary =    884 in 00:01:48 =    8,1/s Avg:   235 Min:     2 Max:  3759 Err:     0 (0,00%)
+summary =   1151 in 00:02:18 =    8,3/s Avg:   237 Min:     0 Max:  3759 Err:     0 (0,00%)
+summary =   1188 in 00:02:21 =    8,4/s Avg:   237 Min:     0 Max:  3759 Err:     0 (0,00%)
+  TOTAL              n=1169   median=8      p95=2183   p99=2764   tps=8.32    error=0.0%
+  Cari per Pelanggan n=450    median=7      p95=26     p99=58     tps=3.29    error=0.0%
+  Checkout           n=126    median=17     p95=181    p99=205    tps=0.93    error=0.0%
+  Filter Transaksi   n=441    median=7      p95=16     p99=32     tps=3.3     error=0.0%
+  GET /api/laporan/bulanan n=132    median=2079   p95=2978   p99=3695   tps=0.97    error=0.0%
+  GET /api/transaksi?filter n=441    median=7      p95=16     p99=32     tps=3.29    error=0.0%
+  GET /api/transaksi?q n=450    median=7      p95=26     p99=58     tps=3.31    error=0.0%
+  Laporan Bulanan    n=132    median=2108   p95=2990   p99=3695   tps=0.96    error=0.0%
+  Login              n=20     median=54     p95=71     p99=88     tps=1.07    error=0.0%
+  POST /api/checkout n=126    median=17     p95=181    p99=205    tps=0.93    error=0.0%
+  POST /api/login    n=20     median=54     p95=71     p99=88     tps=1.0     error=0.0%
+  mysql {'terhubung_awal': 6, 'terhubung_puncak': 6, 'berjalan_puncak': 6, 'max_used': 6, 'lock_waits': 0, 'slow': 125, 'cpu_rata': 140.8, 'cpu_puncak': 200.8, 'ram_puncak': 318, 'cpu_backend_rata': 1.7, 'ram_backend': 72}
+  gangguan {'core_mysql_terpakai': 143.5, 'oleh_program_lain': 2.7, 'kecepatan_cpu_rata': 160, 'kecepatan_cpu_min': 155}
+  konsistensi {'checkout_sukses': 126, 'transaksi_baru': 126, 'total_transaksi': 11336000, 'total_detail': 11336000, 'item_terjual': 378, 'stok_berkurang': 378, 'stok_negatif': 0}
+
+### stress 30 pengguna: baca 21, laporan 6, tulis 3, 140 detik  [18:53:19]
+summary =    366 in 00:00:40 =    9,3/s Avg:   368 Min:     2 Max:  5060 Err:     0 (0,00%)
+summary =    666 in 00:01:09 =    9,6/s Avg:   622 Min:     2 Max:  6176 Err:     0 (0,00%)
+summary =   1004 in 00:01:41 =   10,0/s Avg:   647 Min:     2 Max:  6176 Err:     0 (0,00%)
+summary =   1342 in 00:02:09 =   10,4/s Avg:   660 Min:     2 Max:  6176 Err:     0 (0,00%)
+summary =   1484 in 00:02:21 =   10,5/s Avg:   665 Min:     0 Max:  6176 Err:     0 (0,00%)
+  TOTAL              n=1457   median=21     p95=3474   p99=4780   tps=10.33   error=0.0%
+  Cari per Pelanggan n=566    median=13     p95=1879   p99=2645   tps=4.16    error=0.0%
+  Checkout           n=161    median=63     p95=2202   p99=3008   tps=1.19    error=0.0%
+  Filter Transaksi   n=556    median=9      p95=2065   p99=2684   tps=4.12    error=0.0%
+  GET /api/laporan/bulanan n=144    median=3405   p95=5017   p99=5713   tps=1.04    error=0.0%
+  GET /api/transaksi?filter n=556    median=9      p95=2065   p99=2684   tps=4.17    error=0.0%
+  GET /api/transaksi?q n=566    median=13     p95=1879   p99=2645   tps=4.16    error=0.0%
+  Laporan Bulanan    n=144    median=3470   p95=5017   p99=5713   tps=1.03    error=0.0%
+  Login              n=30     median=55     p95=71     p99=72     tps=1.57    error=0.0%
+  POST /api/checkout n=161    median=63     p95=2202   p99=3008   tps=1.2     error=0.0%
+  POST /api/login    n=30     median=55     p95=71     p99=72     tps=1.49    error=0.0%
+  mysql {'terhubung_awal': 6, 'terhubung_puncak': 6, 'berjalan_puncak': 7, 'max_used': 6, 'lock_waits': 1, 'slow': 135, 'cpu_rata': 184.2, 'cpu_puncak': 200.5, 'ram_puncak': 346, 'cpu_backend_rata': 2.2, 'ram_backend': 73}
+  gangguan {'core_mysql_terpakai': 185.2, 'oleh_program_lain': 1.0, 'kecepatan_cpu_rata': 159, 'kecepatan_cpu_min': 156}
+  konsistensi {'checkout_sukses': 161, 'transaksi_baru': 161, 'total_transaksi': 14529000, 'total_detail': 14529000, 'item_terjual': 483, 'stok_berkurang': 483, 'stok_negatif': 0}
+
+### stress 50 pengguna: baca 35, laporan 10, tulis 5, 140 detik  [18:55:58]
+summary =    237 in 00:00:30 =    7,9/s Avg:  1624 Min:     3 Max:  8142 Err:     0 (0,00%)
+summary =    499 in 00:01:00 =    8,3/s Avg:  2831 Min:     3 Max: 10277 Err:     0 (0,00%)
+summary =    752 in 00:01:30 =    8,3/s Avg:  3181 Min:     3 Max: 11021 Err:     0 (0,00%)
+summary =   1019 in 00:02:02 =    8,3/s Avg:  3354 Min:     3 Max: 11021 Err:     0 (0,00%)
+summary =   1232 in 00:02:25 =    8,5/s Avg:  3430 Min:     0 Max: 11689 Err:     0 (0,00%)
+  TOTAL              n=1218   median=3255   p95=7893   p99=9526   tps=8.41    error=0.0%
+  Cari per Pelanggan n=454    median=3077   p95=5156   p99=5818   tps=3.23    error=0.0%
+  Checkout           n=127    median=3256   p95=5261   p99=6409   tps=0.92    error=0.0%
+  Filter Transaksi   n=435    median=3149   p95=5889   p99=7859   tps=3.12    error=0.0%
+  GET /api/laporan/bulanan n=152    median=6427   p95=9603   p99=11001  tps=1.09    error=0.0%
+  GET /api/transaksi?filter n=435    median=3086   p95=5782   p99=7859   tps=3.17    error=0.0%
+  GET /api/transaksi?q n=454    median=2983   p95=4952   p99=5779   tps=3.26    error=0.0%
+  Laporan Bulanan    n=152    median=6617   p95=9829   p99=11104  tps=1.07    error=0.0%
+  Login              n=50     median=58     p95=3528   p99=3851   tps=2.26    error=0.0%
+  POST /api/checkout n=127    median=3229   p95=5261   p99=6409   tps=0.93    error=0.0%
+  POST /api/login    n=50     median=58     p95=3528   p99=3851   tps=2.29    error=0.0%
+  mysql {'terhubung_awal': 6, 'terhubung_puncak': 6, 'berjalan_puncak': 7, 'max_used': 6, 'lock_waits': 1, 'slow': 151, 'cpu_rata': 195.0, 'cpu_puncak': 200.7, 'ram_puncak': 342, 'cpu_backend_rata': 1.9, 'ram_backend': 76}
+  gangguan {'core_mysql_terpakai': 197.1, 'oleh_program_lain': 2.1, 'kecepatan_cpu_rata': 159, 'kecepatan_cpu_min': 156}
+  konsistensi {'checkout_sukses': 127, 'transaksi_baru': 127, 'total_transaksi': 11396500, 'total_detail': 11396500, 'item_terjual': 381, 'stok_berkurang': 381, 'stok_negatif': 0}
+
+### stress 100 pengguna: baca 70, laporan 20, tulis 10, 140 detik  [18:58:42]
+summary =    426 in 00:00:48 =    8,9/s Avg:  4889 Min:     3 Max: 17226 Err:     0 (0,00%)
+summary =    636 in 00:01:17 =    8,2/s Avg:  7657 Min:     3 Max: 23648 Err:     0 (0,00%)
+summary =    825 in 00:01:48 =    7,6/s Avg:  8897 Min:     3 Max: 23716 Err:     0 (0,00%)
+summary =   1026 in 00:02:17 =    7,5/s Avg:  9610 Min:     3 Max: 23716 Err:     0 (0,00%)
+summary =   1136 in 00:02:35 =    7,3/s Avg: 10064 Min:     0 Max: 24809 Err:     0 (0,00%)
+  TOTAL              n=1129   median=11620  p95=17480  p99=21304  tps=7.29    error=0.0%
+  Cari per Pelanggan n=393    median=11320  p95=15365  p99=18706  tps=2.67    error=0.0%
+  Checkout           n=109    median=11360  p95=17283  p99=17430  tps=0.75    error=0.0%
+  Filter Transaksi   n=362    median=12035  p95=17356  p99=20750  tps=2.49    error=0.0%
+  GET /api/laporan/bulanan n=165    median=14910  p95=19797  p99=23488  tps=1.09    error=0.0%
+  GET /api/transaksi?filter n=362    median=11807  p95=16894  p99=19696  tps=2.53    error=0.0%
+  GET /api/transaksi?q n=393    median=11218  p95=14223  p99=18706  tps=2.71    error=0.0%
+  Laporan Bulanan    n=165    median=15191  p95=20414  p99=23648  tps=1.07    error=0.0%
+  Login              n=100    median=1044   p95=6852   p99=10567  tps=2.97    error=0.0%
+  POST /api/checkout n=109    median=11303  p95=17283  p99=17430  tps=0.75    error=0.0%
+  POST /api/login    n=100    median=1044   p95=6852   p99=10567  tps=2.92    error=0.0%
+  mysql {'terhubung_awal': 6, 'terhubung_puncak': 6, 'berjalan_puncak': 7, 'max_used': 6, 'lock_waits': 0, 'slow': 165, 'cpu_rata': 193.8, 'cpu_puncak': 200.6, 'ram_puncak': 352, 'cpu_backend_rata': 2.4, 'ram_backend': 90}
+  gangguan {'core_mysql_terpakai': 195.7, 'oleh_program_lain': 1.9, 'kecepatan_cpu_rata': 159, 'kecepatan_cpu_min': 157}
+  konsistensi {'checkout_sukses': 109, 'transaksi_baru': 109, 'total_transaksi': 9845000, 'total_detail': 9845000, 'item_terjual': 327, 'stok_berkurang': 327, 'stok_negatif': 0}
+
+### stress 200 pengguna: baca 140, laporan 40, tulis 20, 140 detik  [19:01:35]
+summary =    519 in 00:00:55 =    9,5/s Avg:  8981 Min:     4 Max: 27607 Err:     0 (0,00%)
+summary =    695 in 00:01:24 =    8,3/s Avg: 14205 Min:     4 Max: 37824 Err:     0 (0,00%)
+summary =    888 in 00:01:54 =    7,8/s Avg: 17744 Min:     4 Max: 41317 Err:     0 (0,00%)
+summary =   1082 in 00:02:24 =    7,5/s Avg: 19771 Min:     0 Max: 41317 Err:     0 (0,00%)
+summary =   1247 in 00:02:52 =    7,3/s Avg: 21484 Min:     0 Max: 45148 Err:     0 (0,00%)
+  TOTAL              n=1240   median=28498  p95=34835  p99=38106  tps=7.22    error=0.0%
+  Cari per Pelanggan n=399    median=28403  p95=32539  p99=37138  tps=2.37    error=0.0%
+  Checkout           n=107    median=29298  p95=33460  p99=34912  tps=0.64    error=0.0%
+  Filter Transaksi   n=348    median=29550  p95=33490  p99=36973  tps=2.11    error=0.0%
+  GET /api/laporan/bulanan n=186    median=32257  p95=36561  p99=41317  tps=1.11    error=0.0%
+  GET /api/transaksi?filter n=348    median=29262  p95=31618  p99=35294  tps=2.13    error=0.0%
+  GET /api/transaksi?q n=399    median=28380  p95=31343  p99=36707  tps=2.4     error=0.0%
+  Laporan Bulanan    n=186    median=32410  p95=37934  p99=41317  tps=1.1     error=0.0%
+  Login              n=200    median=3107   p95=10851  p99=14281  tps=5.7     error=0.0%
+  POST /api/checkout n=107    median=28978  p95=31304  p99=34401  tps=0.64    error=0.0%
+  POST /api/login    n=200    median=3107   p95=10851  p99=14281  tps=5.74    error=0.0%
+  mysql {'terhubung_awal': 6, 'terhubung_puncak': 6, 'berjalan_puncak': 7, 'max_used': 6, 'lock_waits': 0, 'slow': 187, 'cpu_rata': 195.6, 'cpu_puncak': 201.0, 'ram_puncak': 339, 'cpu_backend_rata': 4.2, 'ram_backend': 105}
+  gangguan {'core_mysql_terpakai': 196.9, 'oleh_program_lain': 1.3, 'kecepatan_cpu_rata': 159, 'kecepatan_cpu_min': 155}
+  konsistensi {'checkout_sukses': 107, 'transaksi_baru': 107, 'total_transaksi': 9649500, 'total_detail': 9649500, 'item_terjual': 321, 'stok_berkurang': 321, 'stok_negatif': 0}

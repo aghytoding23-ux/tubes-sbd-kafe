@@ -1,0 +1,13 @@
++---------------------------+---------+----------+----------+
+| Table                     | Op      | Msg_type | Msg_text |
++---------------------------+---------+----------+----------+
+| cafe_app.pelanggan        | analyze | status   | OK       |
+| cafe_app.menu             | analyze | status   | OK       |
+| cafe_app.pengguna         | analyze | status   | OK       |
+| cafe_app.transaksi        | analyze | status   | OK       |
+| cafe_app.detail_transaksi | analyze | status   | OK       |
++---------------------------+---------+----------+----------+
+
+real	0m9.326s
+user	0m0.015s
+sys	0m0.000s

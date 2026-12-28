@@ -1,0 +1,164 @@
+UJI HAK AKSES DUA ARAH  2026-12-28 18:09  MySQL 8.4.3
+
+=== sinta (r_kasir) ===
+
+sinta> SELECT CURRENT_USER(), CURRENT_ROLE()
++-----------------+----------------+
+| CURRENT_USER()  | CURRENT_ROLE() |
++-----------------+----------------+
+| sinta@localhost | `r_kasir`@`%`  |
++-----------------+----------------+
+1 row in set
+
+sinta> SELECT id_menu, nama_menu, stok FROM menu WHERE id_menu = 3
++---------+----------------------+------+
+| id_menu | nama_menu            | stok |
++---------+----------------------+------+
+|       3 | Cireng Pedas Reguler |  493 |
++---------+----------------------+------+
+1 row in set
+
+sinta> UPDATE menu SET stok = stok + 1 WHERE id_menu = 3
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+
+sinta> UPDATE menu SET harga = 1 WHERE id_menu = 3
+ERROR 1143 (42000) at line 1: UPDATE command denied to user 'sinta'@'localhost' for column 'harga' in table 'menu'
+
+sinta> UPDATE transaksi SET status = 'Selesai' WHERE id_transaksi = 1000000
+Query OK, 0 rows affected
+Rows matched: 1  Changed: 0  Warnings: 0
+
+sinta> UPDATE transaksi SET total_harga = 0 WHERE id_transaksi = 1000000
+ERROR 1143 (42000) at line 1: UPDATE command denied to user 'sinta'@'localhost' for column 'total_harga' in table 'transaksi'
+
+sinta> SELECT * FROM v_pelanggan_publik LIMIT 2
++----------------+---------------------+----------+
+| kode_pelanggan | nama                | kota     |
++----------------+---------------------+----------+
+| 2026000001     | Sari Kusumo         | Gresik   |
+| 2026000002     | Asirwanda Saefullah | Sidoarjo |
++----------------+---------------------+----------+
+2 rows in set
+
+sinta> SELECT nama, email, no_hp_enc FROM pelanggan LIMIT 2
+ERROR 1142 (42000) at line 1: SELECT command denied to user 'sinta'@'localhost' for table 'pelanggan'
+
+sinta> SELECT COUNT(*) FROM detail_transaksi WHERE id_transaksi = 1
++----------+
+| COUNT(*) |
++----------+
+|        1 |
++----------+
+1 row in set
+
+sinta> DELETE FROM detail_transaksi WHERE id_transaksi = 1
+ERROR 1142 (42000) at line 1: DELETE command denied to user 'sinta'@'localhost' for table 'detail_transaksi'
+
+sinta> SELECT * FROM v_laporan_bulanan LIMIT 1
+ERROR 1142 (42000) at line 1: SELECT command denied to user 'sinta'@'localhost' for table 'v_laporan_bulanan'
+
+=== maya (r_manajer) ===
+
+maya> SELECT * FROM v_laporan_bulanan ORDER BY bulan DESC LIMIT 3
++---------+------------------+------------+
+| bulan   | jumlah_transaksi | omzet      |
++---------+------------------+------------+
+| 2026-12 |            48561 | 3953780000 |
+| 2026-11 |            42534 | 3445439500 |
+| 2026-10 |            42899 | 3467505500 |
++---------+------------------+------------+
+3 rows in set
+
+maya> SELECT id_transaksi, tanggal, total_harga FROM transaksi WHERE id_transaksi <= 2
++--------------+---------------------+-------------+
+| id_transaksi | tanggal             | total_harga |
++--------------+---------------------+-------------+
+|            1 | 2025-01-01 07:02:57 |       41500 |
+|            2 | 2025-01-01 07:07:08 |       20500 |
++--------------+---------------------+-------------+
+2 rows in set
+
+maya> SELECT kode_pelanggan FROM transaksi WHERE id_transaksi <= 2
+ERROR 1143 (42000) at line 1: SELECT command denied to user 'maya'@'localhost' for column 'kode_pelanggan' in table 'transaksi'
+
+maya> SELECT nama_menu, harga FROM menu WHERE id_menu = 3
++----------------------+-------+
+| nama_menu            | harga |
++----------------------+-------+
+| Cireng Pedas Reguler | 28500 |
++----------------------+-------+
+1 row in set
+
+maya> UPDATE menu SET harga = 1 WHERE id_menu = 3
+ERROR 1142 (42000) at line 1: UPDATE command denied to user 'maya'@'localhost' for table 'menu'
+
+maya> SELECT COUNT(*) FROM detail_transaksi WHERE id_transaksi = 1
++----------+
+| COUNT(*) |
++----------+
+|        1 |
++----------+
+1 row in set
+
+maya> GRANT SELECT ON cafe_app.v_laporan_bulanan TO sinta@localhost
+Query OK, 0 rows affected
+
+sinta> SELECT * FROM v_laporan_bulanan ORDER BY bulan LIMIT 1
++---------+------------------+------------+
+| bulan   | jumlah_transaksi | omzet      |
++---------+------------------+------------+
+| 2025-01 |            26314 | 2148329000 |
++---------+------------------+------------+
+1 row in set
+
+maya> GRANT SELECT ON cafe_app.menu TO sinta@localhost
+ERROR 1142 (42000) at line 1: GRANT command denied to user 'maya'@'localhost' for table 'menu'
+
+=== budi (r_admin) ===
+
+budi> UPDATE menu SET harga = harga + 500 WHERE id_menu = 3
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+
+budi> CREATE TABLE uji_admin (a INT)
+Query OK, 0 rows affected
+
+budi> DROP TABLE uji_admin
+Query OK, 0 rows affected
+
+budi> CREATE USER tamu@localhost
+ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the CREATE USER privilege(s) for this operation
+
+=== app_cafe (akun aplikasi) ===
+
+app_cafe> SHOW GRANTS
++---------------------------------------------------------------------------------------------+
+| Grants for app_cafe@localhost                                                               |
++---------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `app_cafe`@`localhost`                                                |
+| GRANT SELECT ON `cafe_app`.`audit_log` TO `app_cafe`@`localhost`                            |
+| GRANT SELECT, INSERT ON `cafe_app`.`detail_transaksi` TO `app_cafe`@`localhost`             |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `cafe_app`.`menu` TO `app_cafe`@`localhost`         |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `cafe_app`.`pelanggan` TO `app_cafe`@`localhost`    |
+| GRANT SELECT ON `cafe_app`.`pengguna` TO `app_cafe`@`localhost`                             |
+| GRANT SELECT, INSERT, UPDATE (`status`) ON `cafe_app`.`transaksi` TO `app_cafe`@`localhost` |
++---------------------------------------------------------------------------------------------+
+7 rows in set
+
+app_cafe> SELECT COUNT(*) AS jumlah_menu FROM menu
++-------------+
+| jumlah_menu |
++-------------+
+|        3201 |
++-------------+
+1 row in set
+
+app_cafe> DROP TABLE transaksi
+ERROR 1142 (42000) at line 1: DROP command denied to user 'app_cafe'@'localhost' for table 'transaksi'
+
+app_cafe> DELETE FROM audit_log
+ERROR 1142 (42000) at line 1: DELETE command denied to user 'app_cafe'@'localhost' for table 'audit_log'
+
+app_cafe> UPDATE pengguna SET role = 'admin' WHERE id_pengguna = 500
+ERROR 1142 (42000) at line 1: UPDATE command denied to user 'app_cafe'@'localhost' for table 'pengguna'

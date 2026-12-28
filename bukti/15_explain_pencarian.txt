@@ -1,0 +1,11 @@
+EXPLAIN ANALYZE riwayat pelanggan 2026000167
+-> Limit: 21 row(s)  (cost=8.34 rows=21) (actual time=4.19..11.4 rows=21 loops=1)
+    -> Filter: (transaksi.kode_pelanggan like '2026000167%')  (cost=8.34 rows=21) (actual time=4.19..11.4 rows=21 loops=1)
+        -> Index scan on transaksi using idx_transaksi_tanggal (reverse)  (cost=8.34 rows=4816) (actual time=0.695..10.8 rows=7618 loops=1)
+EXPLAIN ANALYZE filter status, tipe, dan tanggal
+-> Limit: 21 row(s)  (cost=8579 rows=21) (actual time=0.865..0.871 rows=21 loops=1)
+    -> Index range scan on transaksi using idx_transaksi_status_tipe_tgl over (status = 'Selesai' AND tipe_order = 'Delivery' AND '2026-12-01 00:00:00' <= tanggal < '2026-12-28 00:00:00') (reverse), with index condition: ((transaksi.tipe_order = 'Delivery') and (transaksi.`status` = 'Selesai') and (transaksi.tanggal >= TIMESTAMP'2026-12-01 00:00:00') and (transaksi.tanggal < TIMESTAMP'2026-12-28 00:00:00'))  (cost=8579 rows=17340) (actual time=0.865..0.869 rows=21 loops=1)
+USULAN: kode lengkap memakai tanda sama dengan
+-> Limit: 21 row(s)  (cost=1699 rows=21) (actual time=3.78..3.79 rows=21 loops=1)
+    -> Filter: (transaksi.kode_pelanggan = '2026000167')  (cost=1699 rows=4351) (actual time=3.78..3.78 rows=21 loops=1)
+        -> Index lookup on transaksi using idx_transaksi_pelanggan_tgl (kode_pelanggan='2026000167') (reverse)  (cost=1699 rows=4351) (actual time=3.77..3.78 rows=21 loops=1)

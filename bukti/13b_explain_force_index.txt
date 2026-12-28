@@ -1,0 +1,15 @@
+
+EXPLAIN ANALYZE laporan 2026 (pilihan optimizer) 
+-> Sort: bulan  (actual time=1034..1034 rows=12 loops=1)
+    -> Table scan on <temporary>  (actual time=1034..1034 rows=12 loops=1)
+        -> Aggregate using temporary table  (actual time=1034..1034 rows=12 loops=1)
+            -> Index lookup on transaksi using idx_transaksi_status_tipe_tgl (status='Selesai'), with index condition: ((transaksi.tanggal >= TIMESTAMP'2026-01-01 00:00:00') and (transaksi.tanggal < TIMESTAMP'2027-01-01 00:00:00'))  (cost=30271 rows=498872) (actual time=20..866 rows=477677 loops=1)
+
+
+EXPLAIN ANALYZE laporan 2026 FORCE INDEX (idx_transaksi_status_tgl_total) 
+-> Sort: bulan  (actual time=429..429 rows=12 loops=1)
+    -> Table scan on <temporary>  (actual time=429..429 rows=12 loops=1)
+        -> Aggregate using temporary table  (actual time=429..429 rows=12 loops=1)
+            -> Filter: ((transaksi.`status` = 'Selesai') and (transaksi.tanggal >= TIMESTAMP'2026-01-01 00:00:00') and (transaksi.tanggal < TIMESTAMP'2027-01-01 00:00:00'))  (cost=106011 rows=498872) (actual time=0.167..260 rows=477677 loops=1)
+                -> Covering index range scan on transaksi using idx_transaksi_status_tgl_total over (status = 'Selesai' AND '2026-01-01 00:00:00' <= tanggal < '2027-01-01 00:00:00')  (cost=106011 rows=498872) (actual time=0.165..190 rows=477677 loops=1)
+
