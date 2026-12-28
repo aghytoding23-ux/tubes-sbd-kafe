@@ -65,26 +65,26 @@ GRANT SELECT (id_transaksi, tanggal, total_harga, status, tipe_order)
                            ON cafe_app.transaksi          TO r_manajer;                       -- 11 tingkat kolom
 
 -- ---------- USER ----------
-DROP USER IF EXISTS budi@localhost, sinta@localhost, maya@localhost, app_cafe@localhost, backup_cafe@localhost;
-CREATE USER budi@localhost  IDENTIFIED BY '${SANDI_BUDI}';
-CREATE USER sinta@localhost IDENTIFIED BY '${SANDI_SINTA}';
-CREATE USER maya@localhost  IDENTIFIED BY '${SANDI_MAYA}';
-GRANT r_admin   TO budi@localhost;
-GRANT r_kasir   TO sinta@localhost;
-GRANT r_manajer TO maya@localhost;
-SET DEFAULT ROLE ALL TO budi@localhost, sinta@localhost, maya@localhost;
+DROP USER IF EXISTS ${AWALAN_AKUN}budi@localhost, ${AWALAN_AKUN}sinta@localhost, ${AWALAN_AKUN}maya@localhost, ${AWALAN_AKUN}app_cafe@localhost, ${AWALAN_AKUN}backup_cafe@localhost;
+CREATE USER ${AWALAN_AKUN}budi@localhost  IDENTIFIED BY '${SANDI_BUDI}';
+CREATE USER ${AWALAN_AKUN}sinta@localhost IDENTIFIED BY '${SANDI_SINTA}';
+CREATE USER ${AWALAN_AKUN}maya@localhost  IDENTIFIED BY '${SANDI_MAYA}';
+GRANT r_admin   TO ${AWALAN_AKUN}budi@localhost;
+GRANT r_kasir   TO ${AWALAN_AKUN}sinta@localhost;
+GRANT r_manajer TO ${AWALAN_AKUN}maya@localhost;
+SET DEFAULT ROLE ALL TO ${AWALAN_AKUN}budi@localhost, ${AWALAN_AKUN}sinta@localhost, ${AWALAN_AKUN}maya@localhost;
 
 -- ---------- AKUN APLIKASI (least privilege, bukan root) ----------
-CREATE USER app_cafe@localhost IDENTIFIED BY '${DB_PASSWORD}';
-GRANT SELECT, INSERT, UPDATE, DELETE ON cafe_app.menu             TO app_cafe@localhost;
-GRANT SELECT, INSERT, UPDATE, DELETE ON cafe_app.pelanggan        TO app_cafe@localhost;
-GRANT SELECT, INSERT                 ON cafe_app.transaksi        TO app_cafe@localhost;
-GRANT UPDATE (status)                ON cafe_app.transaksi        TO app_cafe@localhost;
-GRANT SELECT, INSERT                 ON cafe_app.detail_transaksi TO app_cafe@localhost;
-GRANT SELECT                         ON cafe_app.pengguna         TO app_cafe@localhost;
-GRANT SELECT                         ON cafe_app.audit_log        TO app_cafe@localhost;   -- hanya baca, ditulis trigger
+CREATE USER ${AWALAN_AKUN}app_cafe@localhost IDENTIFIED BY '${DB_PASSWORD}';
+GRANT SELECT, INSERT, UPDATE, DELETE ON cafe_app.menu             TO ${AWALAN_AKUN}app_cafe@localhost;
+GRANT SELECT, INSERT, UPDATE, DELETE ON cafe_app.pelanggan        TO ${AWALAN_AKUN}app_cafe@localhost;
+GRANT SELECT, INSERT                 ON cafe_app.transaksi        TO ${AWALAN_AKUN}app_cafe@localhost;
+GRANT UPDATE (status)                ON cafe_app.transaksi        TO ${AWALAN_AKUN}app_cafe@localhost;
+GRANT SELECT, INSERT                 ON cafe_app.detail_transaksi TO ${AWALAN_AKUN}app_cafe@localhost;
+GRANT SELECT                         ON cafe_app.pengguna         TO ${AWALAN_AKUN}app_cafe@localhost;
+GRANT SELECT                         ON cafe_app.audit_log        TO ${AWALAN_AKUN}app_cafe@localhost;   -- hanya baca, ditulis trigger
 
 -- ---------- AKUN BACKUP ----------
-CREATE USER backup_cafe@localhost IDENTIFIED BY '${DB_BACKUP_PASSWORD}';
-GRANT SELECT, SHOW VIEW, TRIGGER, LOCK TABLES, EVENT ON cafe_app.* TO backup_cafe@localhost;
-GRANT RELOAD, PROCESS, REPLICATION CLIENT, REPLICATION SLAVE, SHOW_ROUTINE ON *.* TO backup_cafe@localhost;
+CREATE USER ${AWALAN_AKUN}backup_cafe@localhost IDENTIFIED BY '${DB_BACKUP_PASSWORD}';
+GRANT SELECT, SHOW VIEW, TRIGGER, LOCK TABLES, EVENT ON cafe_app.* TO ${AWALAN_AKUN}backup_cafe@localhost;
+GRANT RELOAD, PROCESS, REPLICATION CLIENT, REPLICATION SLAVE, SHOW_ROUTINE ON *.* TO ${AWALAN_AKUN}backup_cafe@localhost;

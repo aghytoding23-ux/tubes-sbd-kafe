@@ -31,6 +31,14 @@ cd backend
 ..\venv\Scripts\python -m uvicorn main:app --port 8080
 ```
 
+Setelah pemasangan pertama, cukup nyalakan MySQL lalu jalankan:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\jalankan.ps1
+```
+
+**Bila akun MySQL `budi`, `sinta`, atau `maya` sudah dipakai proyek lain** (misalnya `klinik_sehat`), isi `AWALAN_AKUN=kafe_` dan `DB_USER=kafe_app_cafe` di `.env` sebelum menjalankan `terapkan_keamanan.py`. Skrip akan berhenti bila akun lama terancam terhapus. `local_infile` di MySQL perlu dinyalakan saat memuat data: `SET GLOBAL local_infile=1`.
+
 Buka http://127.0.0.1:8080. Akun uji: `admin0001`, `manajer0001`, `kasir0001`; sandinya nilai `SANDI_UJI` di `.env`.
 
 `schema.sql` menghapus dan membuat ulang database `cafe_app`.

@@ -6,3 +6,4 @@ jmeter/hasil/*.jtl
 jmeter/hasil/*_html/
 jmeter/data/users_*.csv
 *.dump
+venv/

@@ -19,7 +19,7 @@ $utama, $media, $luar, $binlog = 'salinan1_utama', 'salinan2_media_lain', 'salin
 
 # Kata sandi lewat berkas sementara, supaya tidak terlihat di daftar proses
 $opsi = [IO.Path]::GetTempFileName()
-"[client]`nhost=$($cfg.DB_HOST)`nport=$($cfg.DB_PORT)`nuser=backup_cafe`npassword=`"$($cfg.DB_BACKUP_PASSWORD)`"" |
+"[client]`nhost=$($cfg.DB_HOST)`nport=$($cfg.DB_PORT)`nuser=$($cfg.AWALAN_AKUN)backup_cafe`npassword=`"$($cfg.DB_BACKUP_PASSWORD)`"" |
     Set-Content $opsi -Encoding ascii
 $jam = [Diagnostics.Stopwatch]::StartNew()
 try {

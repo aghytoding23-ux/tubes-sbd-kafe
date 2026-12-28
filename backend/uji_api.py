@@ -104,6 +104,6 @@ cek("ubah pelanggan", api("PUT", f"/pelanggan/{k}", {**p, "kota": "Malang"}, tk[
 cek("hapus pelanggan", api("DELETE", f"/pelanggan/{k}", token=tk["admin"])[0] == 200)
 
 s, d = api("GET", "/audit", token=tk["admin"])
-cek("audit mencatat pengguna dan akun DB", s == 200 and d["data"][0]["username"] == "admin0001" and d["data"][0]["akun_db"].startswith("app_cafe@"))
+cek("audit mencatat pengguna dan akun DB", s == 200 and d["data"][0]["username"] == "admin0001" and d["data"][0]["akun_db"].startswith(env("DB_USER") + "@"))
 print(f"\n{'SEMUA LULUS' if not gagal else str(gagal) + ' GAGAL'}")
 sys.exit(bool(gagal))
