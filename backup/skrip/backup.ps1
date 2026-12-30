@@ -27,8 +27,11 @@ try {
         $berkas = Join-Path $utama ("full_{0}.sql" -f (Get-Date -Format 'yyyy-MM-dd_HHmmss'))
         & "$MysqlBin\mysqldump.exe" "--defaults-extra-file=$opsi" --single-transaction --routines --triggers --events `
             --no-tablespaces --source-data=2 "--result-file=$berkas" $cfg.DB_NAME
-        if ($LASTEXITCODE) { throw "mysqldump gagal, kode $LASTEXITCODE" }
-        if ((Get-Content $berkas -Tail 1) -notmatch 'Dump completed') { throw 'Dump tidak lengkap' }
+        $kode = $LASTEXITCODE
+        if ($kode -or (Get-Content $berkas -Tail 1) -notmatch 'Dump completed') {
+            Remove-Item $berkas -Confirm:$false -ErrorAction SilentlyContinue   # jangan sampai dianggap backup terbaru oleh rotasi
+            throw "Dump gagal atau tidak lengkap, kode $kode"
+        }
         "Full backup : {0}  {1:N1} MB  {2:N1} detik" -f (Split-Path $berkas -Leaf), ((Get-Item $berkas).Length / 1MB), $jam.Elapsed.TotalSeconds
         Copy-Item $berkas $media; Copy-Item $berkas $luar
         $hash = $utama, $media, $luar | ForEach-Object { (Get-FileHash (Join-Path $_ (Split-Path $berkas -Leaf))).Hash }
@@ -37,6 +40,7 @@ try {
     }
     else {
         & "$MysqlBin\mysql.exe" "--defaults-extra-file=$opsi" -e 'FLUSH BINARY LOGS'
+        if ($LASTEXITCODE) { throw "MySQL tidak bisa dihubungi, kode $LASTEXITCODE" }
         $daftar = & "$MysqlBin\mysql.exe" "--defaults-extra-file=$opsi" -N -e 'SHOW BINARY LOGS' | ForEach-Object { ($_ -split "`t")[0] }
         $tutup = $daftar | Select-Object -SkipLast 1          # berkas terakhir masih ditulis server
         foreach ($b in $tutup) {
