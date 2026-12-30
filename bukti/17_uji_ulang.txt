@@ -1,0 +1,511 @@
+UJI ULANG 30 DESEMBER 2026, teks dari jendela terminal yang dipotret (bukti/gambar/terminal)
+MySQL 8.4.3 uji baru di port 3311, backend uji di port 8090
+
+=== a1_generator
+PS tubes-sbd> cmd /c "mysql --defaults-extra-file=..\root.cnf < database\schema.sql"
+PS tubes-sbd> python database\generator\generate_data.py ..\csv
+CSV master selesai            :   36.2 detik
+CSV transaksi + detail selesai:   12.9 detik
+LOAD DATA pelanggan        :     5,000 baris,    0.3 detik, peringatan 0
+LOAD DATA menu             :     3,200 baris,    0.3 detik, peringatan 0
+LOAD DATA pengguna         :     3,000 baris,    0.1 detik, peringatan 0
+LOAD DATA transaksi        : 1,000,000 baris,   93.3 detik, peringatan 0
+LOAD DATA detail_transaksi : 1,664,210 baris,   23.2 detik, peringatan 0
+Total                         :  166.4 detik
+Selesai 2026-12-30 21:43:54
+PS tubes-sbd>
+
+=== a2_validasi
+PS tubes-sbd> cmd /c "mysql --defaults-extra-file=..\root.cnf -t < database\validasi.sql" | Select-O
+bject -First 37
++------------------+---------+
+| tabel            | jumlah  |
++------------------+---------+
+| pelanggan        |    5000 |
+| menu             |    3200 |
+| pengguna         |    3000 |
+| transaksi        | 1000000 |
+| detail_transaksi | 1664210 |
+| audit_log        |       0 |
++------------------+---------+
++---------------------------+-------------+
+| pemeriksaan               | baris_yatim |
++---------------------------+-------------+
+| transaksi tanpa pelanggan |           0 |
+| transaksi tanpa kasir     |           0 |
+| detail tanpa transaksi    |           0 |
+| detail tanpa menu         |           0 |
+| transaksi tanpa detail    |           0 |
++---------------------------+-------------+
++-------------------+
+| total_tidak_cocok |
++-------------------+
+|                 0 |
++-------------------+
++------------------+---------+----------+
+| tabel            | data_mb | index_mb |
++------------------+---------+----------+
+| transaksi        |   80.63 |   126.31 |
+| detail_transaksi |   66.63 |    46.58 |
+| pelanggan        |    1.52 |     0.66 |
+| pengguna         |    0.39 |     0.11 |
+| menu             |    0.27 |     0.36 |
+| audit_log        |    0.02 |     0.03 |
++------------------+---------+----------+
+
+=== a3_keamanan
+PS tubes-sbd> cmd /c "mysql --defaults-extra-file=..\root.cnf < database\indeks_perbaikan.sql"
+Table   Op      Msg_type        Msg_text
+cafe_app.transaksi      analyze status  OK
+PS tubes-sbd> python database\terapkan_keamanan.py
+47 perintah keamanan.sql berhasil dijalankan
+PS tubes-sbd>
+
+=== b1_app
+app_cafe> SHOW GRANTS;
++---------------------------------------------------------------------------------------------+
+| Grants for app_cafe@localhost                                                               |
++---------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `app_cafe`@`localhost`                                                |
+| GRANT SELECT ON `cafe_app`.`audit_log` TO `app_cafe`@`localhost`                            |
+| GRANT SELECT, INSERT ON `cafe_app`.`detail_transaksi` TO `app_cafe`@`localhost`             |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `cafe_app`.`menu` TO `app_cafe`@`localhost`         |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `cafe_app`.`pelanggan` TO `app_cafe`@`localhost`    |
+| GRANT SELECT ON `cafe_app`.`pengguna` TO `app_cafe`@`localhost`                             |
+| GRANT SELECT, INSERT, UPDATE (`status`) ON `cafe_app`.`transaksi` TO `app_cafe`@`localhost` |
++---------------------------------------------------------------------------------------------+
+7 rows in set (0.00 sec)
+
+app_cafe> DROP TABLE transaksi;
+ERROR 1142 (42000): DROP command denied to user 'app_cafe'@'localhost' for table 'transaksi'
+app_cafe> DELETE FROM audit_log;
+ERROR 1142 (42000): DELETE command denied to user 'app_cafe'@'localhost' for table 'audit_log'
+app_cafe> UPDATE pengguna SET role = 'admin' WHERE id_pengguna = 500;
+ERROR 1142 (42000): UPDATE command denied to user 'app_cafe'@'localhost' for table 'pengguna'
+app_cafe>
+
+=== b2_sinta
+sinta> SELECT CURRENT_USER(), CURRENT_ROLE();
++-----------------+----------------+
+| CURRENT_USER()  | CURRENT_ROLE() |
++-----------------+----------------+
+| sinta@localhost | `r_kasir`@`%`  |
++-----------------+----------------+
+1 row in set (0.00 sec)
+
+sinta> UPDATE menu SET stok = stok + 1 WHERE id_menu = 3;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+sinta> UPDATE menu SET harga = 1 WHERE id_menu = 3;
+ERROR 1143 (42000): UPDATE command denied to user 'sinta'@'localhost' for column 'harga' in table 'menu'
+sinta> UPDATE transaksi SET status = 'Selesai' WHERE id_transaksi = 1000000;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+sinta> UPDATE transaksi SET total_harga = 0 WHERE id_transaksi = 1000000;
+ERROR 1143 (42000): UPDATE command denied to user 'sinta'@'localhost' for column 'total_harga' in table 'transak
+si'
+sinta>
+
+=== b2b_sinta
+sinta> SELECT * FROM v_pelanggan_publik LIMIT 2;
++----------------+---------------------+----------+
+| kode_pelanggan | nama                | kota     |
++----------------+---------------------+----------+
+| 2026000001     | Sari Kusumo         | Gresik   |
+| 2026000002     | Asirwanda Saefullah | Sidoarjo |
++----------------+---------------------+----------+
+2 rows in set (0.01 sec)
+
+sinta> SELECT nama, email, no_hp_enc FROM pelanggan LIMIT 2;
+ERROR 1142 (42000): SELECT command denied to user 'sinta'@'localhost' for table 'pelanggan'
+sinta> SELECT COUNT(*) FROM detail_transaksi WHERE id_transaksi = 1;
++----------+
+| COUNT(*) |
++----------+
+|        1 |
++----------+
+1 row in set (0.00 sec)
+
+sinta> DELETE FROM detail_transaksi WHERE id_transaksi = 1;
+ERROR 1142 (42000): DELETE command denied to user 'sinta'@'localhost' for table 'detail_transaksi'
+sinta>
+
+=== b3_maya
+maya> SELECT CURRENT_USER(), CURRENT_ROLE();
++----------------+-----------------+
+| CURRENT_USER() | CURRENT_ROLE()  |
++----------------+-----------------+
+| maya@localhost | `r_manajer`@`%` |
++----------------+-----------------+
+1 row in set (0.00 sec)
+
+maya> SELECT id_transaksi, tanggal, total_harga FROM transaksi WHERE id_transaksi <= 2;
++--------------+---------------------+-------------+
+| id_transaksi | tanggal             | total_harga |
++--------------+---------------------+-------------+
+|            1 | 2025-01-01 07:02:57 |       41500 |
+|            2 | 2025-01-01 07:07:08 |       20500 |
++--------------+---------------------+-------------+
+2 rows in set (0.01 sec)
+
+maya> SELECT kode_pelanggan FROM transaksi WHERE id_transaksi <= 2;
+ERROR 1143 (42000): SELECT command denied to user 'maya'@'localhost' for column 'kode_pelanggan' in table 'trans
+aksi'
+maya> SELECT nama_menu, harga FROM menu WHERE id_menu = 3;
++----------------------+-------+
+| nama_menu            | harga |
++----------------------+-------+
+| Cireng Pedas Reguler | 28500 |
++----------------------+-------+
+1 row in set (0.00 sec)
+
+maya> UPDATE menu SET harga = 1 WHERE id_menu = 3;
+ERROR 1142 (42000): UPDATE command denied to user 'maya'@'localhost' for table 'menu'
+maya> GRANT SELECT ON cafe_app.v_laporan_bulanan TO sinta@localhost;
+Query OK, 0 rows affected (0.01 sec)
+
+maya> GRANT SELECT ON cafe_app.menu TO sinta@localhost;
+ERROR 1142 (42000): GRANT command denied to user 'maya'@'localhost' for table 'menu'
+maya>
+
+=== b4_budi
+budi> SELECT CURRENT_USER(), CURRENT_ROLE();
++----------------+----------------+
+| CURRENT_USER() | CURRENT_ROLE() |
++----------------+----------------+
+| budi@localhost | `r_admin`@`%`  |
++----------------+----------------+
+1 row in set (0.00 sec)
+
+budi> CREATE TABLE uji_admin (a INT);
+Query OK, 0 rows affected (0.03 sec)
+
+budi> DROP TABLE uji_admin;
+Query OK, 0 rows affected (0.03 sec)
+
+budi> CREATE USER tamu@localhost;
+ERROR 1227 (42000): Access denied; you need (at least one of) the CREATE USER privilege(s) for this operation
+budi>
+
+=== b5_revoke
+PS tubes-sbd> sql sinta "UPDATE menu SET stok = stok + 1 WHERE id_menu = 3"
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+PS tubes-sbd> sql root "REVOKE UPDATE (stok) ON cafe_app.menu FROM r_kasir"
+Query OK, 0 rows affected
+PS tubes-sbd> sql root "FLUSH PRIVILEGES"
+Query OK, 0 rows affected
+PS tubes-sbd> sql sinta "UPDATE menu SET stok = stok + 1 WHERE id_menu = 3"
+ERROR 1142 (42000) at line 1: UPDATE command denied to user 'sinta'@'localhost' for table 'menu'
+PS tubes-sbd> sql root "GRANT UPDATE (stok) ON cafe_app.menu TO r_kasir"
+Query OK, 0 rows affected
+PS tubes-sbd> sql sinta "UPDATE menu SET stok = stok + 1 WHERE id_menu = 3"
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+PS tubes-sbd>
+
+=== b6_enkripsi
+root> SELECT kode_pelanggan, nama, LEFT(CAST(no_hp_enc AS CHAR), 44) AS no_hp_enc_44_karakter FROM pelanggan LIM
+IT 3;
++----------------+---------------------+----------------------------------------------+
+| kode_pelanggan | nama                | no_hp_enc_44_karakter                        |
++----------------+---------------------+----------------------------------------------+
+| 2026000001     | Sari Kusumo         | gAAAAABrNRgDlvPe7XW9YcpS0Pev9xhZnmFMcI9zk0ll |
+| 2026000002     | Asirwanda Saefullah | gAAAAABrNRgDsFUdK8bm8WYnYTAza677K3XbLG2SaA_6 |
+| 2026000003     | Jindra Prasetyo     | gAAAAABrNRgDDw4N6-rcbRbV8TOULTYIsSRZzXkuVQkt |
++----------------+---------------------+----------------------------------------------+
+3 rows in set (0.00 sec)
+
+root> SELECT username, role, LEFT(password_hash, 18) AS awal_hash, LENGTH(password_hash) AS panjang FROM penggun
+a WHERE id_pengguna IN (1, 11, 101);
++-------------+---------+--------------------+---------+
+| username    | role    | awal_hash          | panjang |
++-------------+---------+--------------------+---------+
+| admin0001   | admin   | $2b$10$p3IUiPCVTCm |      60 |
+| manajer0001 | manajer | $2b$10$sD5WV1jUAgL |      60 |
+| kasir0001   | kasir   | $2b$10$0NoB103AhFA |      60 |
++-------------+---------+--------------------+---------+
+3 rows in set (0.00 sec)
+
+root>
+
+=== c1_injeksi
+PS tubes-sbd> Get-Content isi.json
+{"username":"' OR '1'='1' -- ","sandi":"apa saja"}
+PS tubes-sbd> curl.exe $url/demo/login-rentan $opsi
+{"pesan":"LOGIN BERHASIL","sebagai":{"id_pengguna":1,"username":"admin0001","role":"admin"},"sql_yang_dijalankan
+":"SELECT id_pengguna, username, role FROM pengguna WHERE username = '' OR '1'='1' -- ' AND password_hash = 'apa
+ saja'"}  [HTTP 200]
+PS tubes-sbd> curl.exe $url/login $opsi
+{"detail":"Username atau sandi salah"}  [HTTP 401]
+PS tubes-sbd>
+
+=== d1_binlog
+root> SELECT @@log_bin, @@binlog_format, @@sync_binlog;
++-----------+-----------------+---------------+
+| @@log_bin | @@binlog_format | @@sync_binlog |
++-----------+-----------------+---------------+
+|         1 | ROW             |             1 |
++-----------+-----------------+---------------+
+1 row in set, 1 warning (0.00 sec)
+
+root>
+
+=== d2_full
+PS tubes-sbd> powershell -ExecutionPolicy Bypass -File backup\skrip\backup.ps1 -Mode Full -Tujuan ..\tubes-backu
+p
+Full backup : full_2026-12-30_215614.sql  116.5 MB  4.5 detik
+3 salinan identik, SHA256 F989EF285E58BF58...
+PS tubes-sbd> Get-ChildItem ..\tubes-backup -Recurse -Filter full_*.sql | Select-Object @{n='Folder';e={$_.Direc
+tory.Name}}, Name, Length, LastWriteTime | Format-Table -AutoSize
+
+Folder              Name                          Length LastWriteTime
+------              ----                          ------ -------------
+salinan1_utama      full_2026-12-30_215614.sql 122137167 12/30/2026 9:56:18 PM
+salinan2_media_lain full_2026-12-30_215614.sql 122137167 12/30/2026 9:56:18 PM
+salinan3_offsite    full_2026-12-30_215614.sql 122137167 12/30/2026 9:56:18 PM
+
+
+PS tubes-sbd> (Select-String ..\tubes-backup\salinan1_utama\full_*.sql -Pattern 'SOURCE_LOG_POS' | Select-Object
+ -First 1).Line
+-- CHANGE REPLICATION SOURCE TO SOURCE_LOG_FILE='binlog.000001', SOURCE_LOG_POS=158;
+PS tubes-sbd>
+
+=== d3_perubahan
+PS tubes-sbd> python simpan_500_pesanan.py
+pesanan tersimpan lewat aplikasi: 500
+PS tubes-sbd> powershell -ExecutionPolicy Bypass -File backup\skrip\backup.ps1 -Mode Binlog -Tujuan ..\tubes-bac
+kup
+Binlog      : binlog.000001  674.8 KB
+Selesai 0.2 detik
+PS tubes-sbd>
+
+=== d4_sebelum
+root> SELECT 'transaksi' AS tabel, COUNT(*) AS baris FROM transaksi UNION ALL SELECT 'detail_transaksi', COUNT(*
+) FROM detail_transaksi UNION ALL SELECT 'menu', COUNT(*) FROM menu UNION ALL SELECT 'pelanggan', COUNT(*) FROM
+pelanggan UNION ALL SELECT 'pengguna', COUNT(*) FROM pengguna UNION ALL SELECT 'audit_log', COUNT(*) FROM audit_
+log;
++------------------+---------+
+| tabel            | baris   |
++------------------+---------+
+| transaksi        | 1000762 |
+| detail_transaksi | 1665734 |
+| menu             |    3200 |
+| pelanggan        |    5000 |
+| pengguna         |    3000 |
+| audit_log        |    1959 |
++------------------+---------+
+6 rows in set (1.66 sec)
+
+root> CHECKSUM TABLE transaksi, detail_transaksi, menu, pelanggan, pengguna, audit_log;
++---------------------------+------------+
+| Table                     | Checksum   |
++---------------------------+------------+
+| cafe_app.transaksi        | 3588576390 |
+| cafe_app.detail_transaksi | 1131718790 |
+| cafe_app.menu             | 4044472729 |
+| cafe_app.pelanggan        |  770855852 |
+| cafe_app.pengguna         | 3139902512 |
+| cafe_app.audit_log        |  951575987 |
++---------------------------+------------+
+6 rows in set (3.18 sec)
+
+root>
+
+=== d5_bencana
+root> SELECT NOW();
++---------------------+
+| NOW()               |
++---------------------+
+| 2026-12-30 21:56:32 |
++---------------------+
+1 row in set (0.00 sec)
+
+root> DROP TABLE detail_transaksi;
+Query OK, 0 rows affected (0.06 sec)
+
+root> SHOW TABLES;
++--------------------+
+| Tables_in_cafe_app |
++--------------------+
+| audit_log          |
+| menu               |
+| pelanggan          |
+| pengguna           |
+| transaksi          |
+| v_laporan_bulanan  |
+| v_pelanggan_publik |
++--------------------+
+7 rows in set (0.00 sec)
+
+root> SELECT COUNT(*) FROM detail_transaksi;
+ERROR 1146 (42S02): Table 'cafe_app.detail_transaksi' doesn't exist
+root>
+
+=== d6_posisi
+PS tubes-sbd> $mulai = Get-Date
+PS tubes-sbd> powershell -ExecutionPolicy Bypass -File backup\skrip\backup.ps1 -Mode Binlog -Tujuan ..\tubes-bac
+kup
+Binlog      : binlog.000002  0.4 KB
+Selesai 0.2 detik
+PS tubes-sbd> mysql --defaults-extra-file=..\root.cnf -t -e "SHOW BINLOG EVENTS IN 'binlog.000002'" | Select-Obj
+ect -Last 7
++---------------+-----+----------------+-----------+-------------+----------------------------------------------
+-------------------------------------------+
+| binlog.000002 |   4 | Format_desc    |         1 |         127 | Server ver: 8.4.3, Binlog ver: 4
+                                           |
+| binlog.000002 | 127 | Previous_gtids |         1 |         158 |
+                                           |
+| binlog.000002 | 158 | Anonymous_Gtid |         1 |         235 | SET @@SESSION.GTID_NEXT= 'ANONYMOUS'
+                                           |
+| binlog.000002 | 235 | Query          |         1 |         384 | use `cafe_app`; DROP TABLE `detail_transaksi`
+ /* generated by server */ /* xid=11298 */ |
+| binlog.000002 | 384 | Rotate         |         1 |         428 | binlog.000003;pos=4
+                                           |
++---------------+-----+----------------+-----------+-------------+----------------------------------------------
+-------------------------------------------+
+PS tubes-sbd>
+
+=== d7_pemulihan
+PS tubes-sbd> (Measure-Command { cmd /c "mysql --defaults-extra-file=..\root.cnf --init-command=""SET sql_log_bi
+n=0"" cafe_app < ..\tubes-backup\salinan1_utama\full_2026-12-30_215614.sql" }).TotalSeconds
+102.6735777
+PS tubes-sbd> cd ..\tubes-backup\binlog
+PS tubes-sbd> (Measure-Command { cmd /c "mysqlbinlog --no-defaults --disable-log-bin --start-position=158 --stop
+-position=158 binlog.000001 binlog.000002 | mysql --defaults-extra-file=..\..\root.cnf" }).TotalSeconds
+7.0776284
+PS tubes-sbd> cd ..\..\tubes-sbd
+PS tubes-sbd> 'Total pemulihan: {0:N1} detik' -f ((Get-Date) - $mulai).TotalSeconds
+Total pemulihan: 112.5 detik
+PS tubes-sbd>
+
+=== d8_sesudah
+root> SELECT 'transaksi' AS tabel, COUNT(*) AS baris FROM transaksi UNION ALL SELECT 'detail_transaksi', COUNT(*
+) FROM detail_transaksi UNION ALL SELECT 'menu', COUNT(*) FROM menu UNION ALL SELECT 'pelanggan', COUNT(*) FROM
+pelanggan UNION ALL SELECT 'pengguna', COUNT(*) FROM pengguna UNION ALL SELECT 'audit_log', COUNT(*) FROM audit_
+log;
++------------------+---------+
+| tabel            | baris   |
++------------------+---------+
+| transaksi        | 1000762 |
+| detail_transaksi | 1665734 |
+| menu             |    3200 |
+| pelanggan        |    5000 |
+| pengguna         |    3000 |
+| audit_log        |    1959 |
++------------------+---------+
+6 rows in set (1.16 sec)
+
+root> CHECKSUM TABLE transaksi, detail_transaksi, menu, pelanggan, pengguna, audit_log;
++---------------------------+------------+
+| Table                     | Checksum   |
++---------------------------+------------+
+| cafe_app.transaksi        | 3588576390 |
+| cafe_app.detail_transaksi | 1131718790 |
+| cafe_app.menu             | 4044472729 |
+| cafe_app.pelanggan        |  770855852 |
+| cafe_app.pengguna         | 3139902512 |
+| cafe_app.audit_log        |  951575987 |
++---------------------------+------------+
+6 rows in set (3.05 sec)
+
+root>
+
+=== d9_utuh
+root> SELECT COUNT(*) AS detail_yatim FROM detail_transaksi d LEFT JOIN transaksi t USING (id_transaksi) WHERE t
+.id_transaksi IS NULL;
++--------------+
+| detail_yatim |
++--------------+
+|            0 |
++--------------+
+1 row in set (17.80 sec)
+
+root> SELECT TRIGGER_NAME FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA = 'cafe_app';
++----------------------+
+| TRIGGER_NAME         |
++----------------------+
+| trg_menu_insert      |
+| trg_menu_update      |
+| trg_menu_delete      |
+| trg_pelanggan_update |
+| trg_pelanggan_delete |
+| trg_transaksi_update |
++----------------------+
+6 rows in set (0.03 sec)
+
+root>
+
+=== e1_jmeter
+PS tubes-sbd> jmeter -n -t jmeter/rencana.jmx -Jbaca=14 -Jlaporan=4 -Jtulis=2 -Jdurasi=140 -Jport=8090 '-Jsummar
+iser.ignore_transaction_controller_sample_result=false' '-Jjmeter.reportgenerator.overall_granularity=5000' -l .
+./jm/ulang_20.jtl -e -o ../jm/ulang_20_html -f 2>$null | Where-Object { $_ -notmatch '^WARN' }
+Creating summariser <summary>
+Created the tree successfully using jmeter/rencana.jmx
+Starting standalone test @ 2026 Dec 30 21:53:23 GMT+07:00 (1798642403217)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +     13 in 00:00:07 =    1.9/s Avg:   162 Min:    16 Max:   936 Err:     0 (0.00%) Active: 8 Started: 8
+ Finished: 0
+summary +    252 in 00:00:30 =    8.4/s Avg:    92 Min:     3 Max:   811 Err:     0 (0.00%) Active: 20 Started:
+20 Finished: 0
+summary =    265 in 00:00:37 =    7.2/s Avg:    95 Min:     3 Max:   936 Err:     0 (0.00%)
+summary +    283 in 00:00:30 =    9.4/s Avg:    95 Min:     4 Max:   961 Err:     0 (0.00%) Active: 20 Started:
+20 Finished: 0
+summary =    548 in 00:01:07 =    8.2/s Avg:    95 Min:     3 Max:   961 Err:     0 (0.00%)
+summary +    281 in 00:00:30 =    9.4/s Avg:   125 Min:     3 Max:  1450 Err:     0 (0.00%) Active: 20 Started:
+20 Finished: 0
+summary =    829 in 00:01:37 =    8.6/s Avg:   105 Min:     3 Max:  1450 Err:     0 (0.00%)
+summary +    270 in 00:00:30 =    9.0/s Avg:   203 Min:     3 Max:  4317 Err:     0 (0.00%) Active: 20 Started:
+20 Finished: 0
+summary =   1099 in 00:02:07 =    8.7/s Avg:   129 Min:     3 Max:  4317 Err:     0 (0.00%)
+summary +    133 in 00:00:15 =    8.9/s Avg:   345 Min:     0 Max:  5803 Err:     0 (0.00%) Active: 0 Started: 2
+0 Finished: 20
+summary =   1232 in 00:02:22 =    8.7/s Avg:   153 Min:     0 Max:  5803 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 30 21:55:44 GMT+07:00 (1798642544959)
+... end of run
+PS tubes-sbd>
+
+=== e2_status
+root> SELECT NOW();
++---------------------+
+| NOW()               |
++---------------------+
+| 2026-12-30 21:50:30 |
++---------------------+
+1 row in set (0.00 sec)
+
+root> SHOW GLOBAL STATUS WHERE Variable_name IN ('Threads_connected', 'Threads_running', 'Max_used_connections',
+ 'Innodb_row_lock_waits', 'Slow_queries');
++-----------------------+-------+
+| Variable_name         | Value |
++-----------------------+-------+
+| Innodb_row_lock_waits | 0     |
+| Max_used_connections  | 7     |
+| Slow_queries          | 46    |
+| Threads_connected     | 7     |
+| Threads_running       | 5     |
++-----------------------+-------+
+5 rows in set (0.02 sec)
+
+root>
+
+=== revoke_berulang
+Hak UPDATE (stok) milik r_kasir dicabut lalu diberikan lagi, 4 putaran. Kolom: hasil UPDATE oleh sinta sesudah pencabutan.
+putaran                                1        2        3        4
+tanpa FLUSH PRIVILEGES                 ditolak  BOLEH    BOLEH    BOLEH
+FLUSH PRIVILEGES sesudah REVOKE        ditolak  ditolak  ditolak  ditolak
+FLUSH PRIVILEGES sesudah GRANT ulang   ditolak  ditolak  ditolak  ditolak
+Hak tingkat tabel (SELECT detail_transaksi), 3 putaran tanpa FLUSH: ditolak, ditolak, ditolak
+
+=== jmeter_ulang
+Tahap 20 pengguna, 140 detik, indeks perbaikan terpasang, MySQL 1 core fisik, buffer pool 128 MB
+                      uji utama 28 Des   pengulangan 1   pengulangan 2
+p95 Laporan Bulanan   906 ms             3.521 ms        3.519 ms
+Error                 0%                 0%              0%
+Pengulangan 2, Laporan Bulanan menurut waktu:
+  detik 0-110    162 sampel   median   520 ms   p95 1.053 ms
+  detik 110-150   25 sampel   median 2.766 ms   p95 4.532 ms
+Kecepatan CPU core MySQL (% dari nominal): uji utama rata-rata 157; pengulangan 2 detik 15-60 sekitar 135-158;
+  21:55:43 (sesudah pengulangan 2) 53; 21:52:38 (sesudah pengulangan 1) 53
